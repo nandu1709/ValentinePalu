@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💌 A Valentine for Parul</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#2a0b2f;
+      --card: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --accent:#ff4d8d; --accent2:#ffd1e1;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; min-height:100vh; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1200px 800px at 20% 15%, rgba(255,77,141,.25), transparent 60%),
+        radial-gradient(1000px 700px at 80% 75%, rgba(255,209,225,.18), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .heart{ position:absolute; font-size:18px; opacity:0; animation: floatUp linear forwards;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.25)); }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) scale(.9); opacity:0; }
+      10%{ opacity:.85; }
+      100%{ transform: translateY(-110vh) scale(1.15); opacity:0; }
+    }
+
+    .wrap{ max-width: 920px; margin:0 auto; padding: 26px 18px 64px; position:relative; z-index:1; }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      margin-bottom: 14px;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .mark{
+      width:44px; height:44px; border-radius:14px; display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(255,77,141,.35), rgba(255,209,225,.18));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+    }
+    h1{ margin:0; font-size: 20px; letter-spacing:.2px; }
+    .sub{ margin:3px 0 0; color: var(--muted); font-size: 13px; }
+
+    .grid{ display:grid; grid-template-columns: 1.15fr .85fr; gap: 16px; margin-top: 14px; }
+    @media (max-width: 860px){ .grid{ grid-template-columns: 1fr; } }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-2px;
+      background: radial-gradient(700px 220px at 25% 0%, rgba(255,77,141,.18), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{ position:relative; }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size: 12px; color: var(--accent2);
+      padding: 8px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      margin-bottom: 10px;
+    }
+    h2{ margin: 8px 0 6px; font-size: 22px; letter-spacing: .2px; }
+    p{ margin: 6px 0 0; color: var(--muted); line-height: 1.45; }
+
+    .divider{ height:1px; background: rgba(255,255,255,.14); margin: 14px 0; }
+
+    button{
+      cursor:pointer;
+      border:none;
+      border-radius: 14px;
+      padding:10px 14px;
+      color: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      transition: transform .15s ease, background .15s ease;
+      font-weight: 700;
+    }
+    button:hover{ transform: translateY(-1px); background: rgba(255,255,255,.14); }
+    button:active{ transform: translateY(0px) scale(.99); }
+    .primary{
+      background: linear-gradient(135deg, rgba(255,77,141,.75), rgba(255,209,225,.25));
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .choiceRow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 14px; align-items:center;
+      position: relative; min-height: 58px;
+    }
+    #noBtn{ position: relative; }
+
+    .status{ margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.82); }
+    .status strong{ color: var(--accent2); }
+
+    .letter{
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.22);
+      background: rgba(0,0,0,.12);
+      display:none;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: rgba(255,255,255,.92);
+    }
+    .tiny{ font-size: 12px; color: rgba(255,255,255,.62); margin-top: 10px; }
+
+    .quizQ{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .quizQ h3{ margin:0 0 8px; font-size: 14px; color: rgba(255,255,255,.88); }
+    .opts{ display:grid; gap: 8px; }
+    .opt{ text-align:left; padding: 10px 12px; border-radius: 14px; box-shadow:none; }
+    .good{ border-color: rgba(46,229,157,.45); background: rgba(46,229,157,.12); }
+    .bad{ border-color: rgba(255,77,141,.35); background: rgba(255,77,141,.10); }
+    .locked{ opacity:.6; }
+    code{ color: rgba(255,255,255,.88); }
+
+    /* confetti burst */
+    .burst{ position: fixed; left: 50%; top: 45%; transform: translate(-50%,-50%); pointer-events:none; z-index: 5; }
+    .dot{
+      position:absolute; width: 8px; height: 8px; border-radius: 999px;
+      background: white; opacity: 0; animation: pop .85s ease-out forwards;
+    }
+    @keyframes pop{
+      0%{ transform: translate(0,0) scale(.6); opacity: 0; }
+      15%{ opacity: 1; }
+      100%{ transform: translate(var(--dx), var(--dy)) scale(.9); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">💖</div>
+        <div>
+          <h1 id="pageTitle">A Valentine for Parul 💖</h1>
+          <p class="sub">Made with romantic levels of love.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="kicker">✨ Valentine Mode: <strong>ON</strong></div>
+        <h2 id="heroLine">Hey Parul… I made this little universe just for you 🌙</h2>
+        <p>This page has one job: to make you smile and ask you something important.</p>
+
+        <div class="divider"></div>
+
+        <h2 id="askLine">Parul, will you be my Valentine? 💘</h2>
+        <p class="tiny">Tip: the “No” button is… shy.</p>
+
+        <div class="choiceRow" id="choiceRow">
+          <button id="yesBtn" class="primary">Yes 💖</button>
+          <button id="noBtn">No 🙈</button>
+        </div>
+
+        <div class="status" id="statusLine">Status: <strong>waiting for your answer…</strong></div>
+
+        <div class="letter" id="letterBox"></div>
+
+        <p class="tiny">If you got this as a link, it should open instantly. If as an attachment, it works offline too.</p>
+      </section>
+
+      <aside class="card">
+        <div class="kicker">💌 A few truths</div>
+        <h2>Little Us Things</h2>
+        <p>Because you’re not “someone” — you’re <em>my</em> Parul.</p>
+
+        <div class="quizQ">
+          <h3>Our timeline</h3>
+          <p>• Since <strong>2021</strong><br>• Met in <strong>college</strong><br>• First date: coffee on <strong>28 Jan 2022</strong><br>• A moment I keep replaying: <strong>held hands</strong></p>
+        </div>
+
+        <div class="quizQ">
+          <h3>My favorites</h3>
+          <p>• When you say: <strong>“kiss me”</strong><br>• When you touch my <strong>ears</strong><br>• When you’re sarcastic and I’m lost 😄</p>
+        </div>
+
+        <div class="quizQ">
+          <h3>Codes & comfort</h3>
+          <p>• “<strong>Sheri</strong>”<br>• <strong>YJHD</strong> vibes<br>• <strong>Rajma Chawal</strong> = home</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Fill letter (kept in JS so it stays nicely formatted)
+    const letterBox = document.getElementById("letterBox");
+    letterBox.textContent =
+`Parul,
+
+Since 2021, somehow life has felt warmer with you in it.
+
+From college corridors…
+to coffee on 28th January 2022…
+to that simple moment when we held hands —
+everything quietly changed for me.
+
+I love the way you say “kiss me”,
+the way you touch my ears without realizing,
+and how I still don’t get your sarcasm —
+but I wouldn’t trade that for anything.
+
+You’re my Sheri.
+You’re my YJHD kind of love —
+comfort, chaos, and feelings that stay.
+
+If there’s rajma chawal,
+if there’s you,
+then honestly… I’m home.
+
+Happy Valentine’s Day ❤️
+
+— Vaishakh P`;
+
+    // Floating hearts
+    const hearts = document.getElementById("hearts");
+    const heartChars = ["💗","💖","💘","💕","💞","💝"];
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      const left = Math.random() * 100;
+      const dur = 5 + Math.random() * 4.5;
+      const size = 14 + Math.random() * 18;
+      h.style.left = left + "vw";
+      h.style.bottom = (-10 - Math.random()*20) + "px";
+      h.style.fontSize = size + "px";
+      h.style.animationDuration = dur + "s";
+      hearts.appendChild(h);
+      setTimeout(()=>h.remove(), dur*1000);
+    }
+    setInterval(spawnHeart, 450);
+
+    // Confetti burst
+    function burst(){
+      const b = document.createElement("div");
+      b.className = "burst";
+      const dots = 22;
+      for(let i=0;i<dots;i++){
+        const d = document.createElement("div");
+        d.className = "dot";
+        const a = (Math.PI*2) * (i/dots);
+        const r = 40 + Math.random()*90;
+        const dx = Math.cos(a)*r;
+        const dy = Math.sin(a)*r;
+        d.style.setProperty("--dx", dx+"px");
+        d.style.setProperty("--dy", dy+"px");
+        const hue = Math.floor(Math.random()*360);
+        d.style.background = `hsl(${hue} 90% 70%)`;
+        d.style.animationDelay = (Math.random()*0.05) + "s";
+        b.appendChild(d);
+      }
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(), 900);
+    }
+
+    // Yes/No interaction
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const choiceRow = document.getElementById("choiceRow");
+    const statusLine = document.getElementById("statusLine");
+
+    let dodges = 0;
+    function dodgeNo(){
+      dodges++;
+      const rectW = choiceRow.getBoundingClientRect().width;
+      const maxX = Math.max(0, rectW - noBtn.offsetWidth);
+      const x = Math.random() * maxX;
+      const y = (Math.random() * 10) - 5;
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      if(dodges >= 6) noBtn.textContent = "Okay okay 😳";
+      if(dodges >= 9) noBtn.textContent = "You win 💞";
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeNo);
+    noBtn.addEventListener("click", dodgeNo);
+
+    yesBtn.addEventListener("click", ()=>{
+      burst();
+      statusLine.innerHTML = `Status: <strong>YES accepted 💖 (Vaishakh is smiling like an idiot)</strong>`;
+      letterBox.style.display = "block";
+      letterBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  </script>
+</body>
+</html>
